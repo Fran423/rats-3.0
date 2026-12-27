@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://2jfy4qqaqcm5"]
+
+[ext_resource type="PackedScene" uid="uid://rmcjb54wktwy" path="res://player.tscn" id="1_64fjj"]
+[ext_resource type="Script" uid="uid://c3vkcdjhwcfwh" path="res://test_area.gd" id="1_rfpkf"]
+[ext_resource type="Texture2D" uid="uid://b64u4a6drm2iy" path="res://icon.svg" id="3_6fnve"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rfpkf"]
+size = Vector2(2788, 269)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_od0h0"]
+size = Vector2(210, 1033.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vt2yd"]
+size = Vector2(175.91992, 1033.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6fnve"]
+size = Vector2(845.5, 68.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xdpsd"]
+size = Vector2(1374, 161)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6fnve"]
+radius = 95.80188
+
+[sub_resource type="Animation" id="Animation_6ii2q"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody2D2:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-962, 1468)]
+}
+
+[sub_resource type="Animation" id="Animation_gql8c"]
+resource_name = "platform_slide"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StaticBody2D2:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-962, 1468), Vector2(2413, 1468)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7aw3l"]
+_data = {
+&"RESET": SubResource("Animation_6ii2q"),
+&"platform_slide": SubResource("Animation_gql8c")
+}
+
+[node name="TestArea" type="Node2D" unique_id=879189963]
+script = ExtResource("1_rfpkf")
+
+[node name="Player" parent="." unique_id=1978673834 instance=ExtResource("1_64fjj")]
+position = Vector2(1025, -915)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1611668398]
+position = Vector2(-3.2014214e-09, -200)
+zoom = Vector2(0.2, 0.2)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.5
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=994305598]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1053066887]
+position = Vector2(644, 776)
+shape = SubResource("RectangleShape2D_rfpkf")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1111495367]
+position = Vector2(2229, -338.875)
+shape = SubResource("RectangleShape2D_od0h0")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=105542699]
+position = Vector2(-1016.99994, -533)
+rotation = -0.871504
+shape = SubResource("RectangleShape2D_vt2yd")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1731007398]
+position = Vector2(1701, 144)
+shape = SubResource("RectangleShape2D_6fnve")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=261460730]
+position = Vector2(404, -959)
+shape = SubResource("RectangleShape2D_6fnve")
+one_way_collision = true
+one_way_collision_margin = 20.0
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1356253408]
+position = Vector2(423, -378)
+texture = ExtResource("3_6fnve")
+
+[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=2122712401]
+position = Vector2(-277, 174)
+texture = ExtResource("3_6fnve")
+
+[node name="Sprite2D3" type="Sprite2D" parent="StaticBody2D" unique_id=975651570]
+position = Vector2(1018, 474)
+texture = ExtResource("3_6fnve")
+
+[node name="Sprite2D4" type="Sprite2D" parent="StaticBody2D" unique_id=1923906839]
+position = Vector2(1700, 144)
+scale = Vector2(6.609375, 0.54687494)
+texture = ExtResource("3_6fnve")
+
+[node name="Sprite2D5" type="Sprite2D" parent="StaticBody2D" unique_id=1859269764]
+position = Vector2(2229, -338.50006)
+scale = Vector2(1.6406246, 8.0859375)
+texture = ExtResource("3_6fnve")
+
+[node name="Sprite2D6" type="Sprite2D" parent="StaticBody2D" unique_id=591056494]
+position = Vector2(404.00006, -959.5)
+scale = Vector2(6.6093755, 0.52343714)
+texture = ExtResource("3_6fnve")
+
+[node name="Sprite2D8" type="Sprite2D" parent="StaticBody2D" unique_id=1549371800]
+position = Vector2(644, 770)
+scale = Vector2(21.757813, 2.0820313)
+texture = ExtResource("3_6fnve")
+
+[node name="Sprite2D7" type="Sprite2D" parent="StaticBody2D" unique_id=2073500057]
+position = Vector2(-1015.9507, -533.6083)
+rotation = -2.443461
+scale = Vector2(8.081299, 1.4013069)
+texture = ExtResource("3_6fnve")
+
+[node name="StaticBody2D2" type="AnimatableBody2D" parent="." unique_id=660341001]
+position = Vector2(-962, 1468)
+
+[node name="Sprite2D9" type="Sprite2D" parent="StaticBody2D2" unique_id=682104053]
+position = Vector2(2.5, -2.0000114)
+scale = Vector2(10.6796875, 1.2187506)
+texture = ExtResource("3_6fnve")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1829969306]
+shape = SubResource("RectangleShape2D_xdpsd")
+
+[node name="Area2D3" type="Area2D" parent="." unique_id=326581793 groups=["Bounce objects"]]
+position = Vector2(718, -156)
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=699248382]
+position = Vector2(-2158, 825)
+shape = SubResource("CircleShape2D_6fnve")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D3" unique_id=992030679]
+position = Vector2(-2562, -30)
+shape = SubResource("CircleShape2D_6fnve")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Area2D3" unique_id=292077411]
+position = Vector2(2134, 586)
+shape = SubResource("CircleShape2D_6fnve")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Area2D3" unique_id=59079682]
+position = Vector2(300, 630)
+shape = SubResource("CircleShape2D_6fnve")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="Area2D3" unique_id=1670475103]
+position = Vector2(-995, 330)
+shape = SubResource("CircleShape2D_6fnve")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="Area2D3" unique_id=412080501]
+position = Vector2(-295, -222)
+shape = SubResource("CircleShape2D_6fnve")
+
+[node name="TestStats" type="CanvasLayer" parent="." unique_id=2003189721]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TestStats" unique_id=593871016]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Speed" type="Label" parent="TestStats/VBoxContainer" unique_id=1745520356]
+layout_mode = 2
+text = "hi"
+
+[node name="CoyoteTimeLeft" type="Label" parent="TestStats/VBoxContainer" unique_id=514669155]
+layout_mode = 2
+text = "hi"
+
+[node name="FPS" type="Label" parent="TestStats/VBoxContainer" unique_id=1650545326]
+layout_mode = 2
+text = "hi"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2012837395]
+libraries/ = SubResource("AnimationLibrary_7aw3l")
+autoplay = &"platform_slide"
